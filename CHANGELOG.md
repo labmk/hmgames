@@ -2,6 +2,10 @@
 
 One section per release, newest first.
 
+## Licence notices (0.03.8)
+
+- The published copy names the authors of third-party parts in their licence notices again.
+
 ## What others can do (0.03.7)
 
 - `CONTRIBUTING.md` says what anyone can do with the project and how a change gets in.
