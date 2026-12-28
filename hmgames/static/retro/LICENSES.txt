@@ -1,0 +1,92 @@
+What other people made and HMGames ships unchanged, in this folder.
+
+binjgb.js, binjgb.wasm
+  The Game Boy emulator binjgb by Ben Smith, https://github.com/binji/binjgb
+  docs/ at commit 666cb0c8cd52b9a34fcea8f4b3ff00f26dcba447. MIT licence (1).
+
+libbet.gb
+  Libbet and the Magic Floor 0.08 by Damian Yerrick, https://github.com/pinobatch/libbet
+  zlib licence (2).
+
+tobu.gb
+  Tobu Tobu Girl by Tangram Games, https://github.com/SimonLarsen/tobutobugirl
+  The file is from https://github.com/gbdev/database at commit eee749dcd38052be3cb00a47ca03690603eb163e.
+  Code: MIT licence (3). Images, text, sound and music: Creative Commons Attribution 4.0 International,
+  https://creativecommons.org/licenses/by/4.0/
+
+SHA-256
+  85a2dd96d3664f380b068b38d0ef56b268fc1687b5cf3687bbd1f8503a012e84  binjgb.js
+  53115a4b2915c71b188923238326816a48567f0a5d87a804ee266bb30602a3a6  binjgb.wasm
+  3607412031c8287cf878299ce96e581e85b852dde703806343b95576fa3ff1a9  libbet.gb
+  5d3871cae77db2287807e8914fd21f76203e73aa3fec20955489d45cb4571d8f  tobu.gb
+
+----- 1 binjgb -----
+
+Copyright (c) 2016 labmk
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+----- 2 Libbet and the Magic Floor -----
+
+The zlib License
+================
+
+Copyright (c) 2018 labmk
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+1.  The origin of this software must not be misrepresented; you must not claim
+    that you wrote the original software. If you use this software in a product,
+    an acknowledgment in the product documentation would be appreciated but is
+    not required.
+
+2.  Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+
+3.  This notice may not be removed or altered from any source distribution.
+
+----- 3 Tobu Tobu Girl -----
+
+MIT License
+
+Copyright (c) 2017 labmk
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

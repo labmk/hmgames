@@ -1,0 +1,6 @@
+tests/
+vendor/
+docs/
+.forgejo/
+.git/
+**/__pycache__

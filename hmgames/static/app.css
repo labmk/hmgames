@@ -1,0 +1,88 @@
+/* HMGames' own layout on top of the vendored tokens.css and primitives.css. Colours come only from
+   tokens, except the seven game colours, which have to differ from each other. */
+*, *::before, *::after { box-sizing: border-box; }
+.ico { display: block; flex: none; }
+main { max-width: 1100px; margin: 0 auto; padding: var(--space-4) max(var(--space-4), var(--safe-r)) var(--space-5) max(var(--space-4), var(--safe-l)); }
+h1 { font-size: var(--text-lg); margin: var(--space-2) 0 var(--space-4); overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.meta { color: var(--text-muted); font-size: var(--text-sm); }
+
+/* the home screen */
+.tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4) 14px;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+@media (min-width: 600px) { .tiles { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); } }
+.tiles a { display: block; color: var(--text); text-decoration: none; border-radius: var(--radius-lg);
+  -webkit-tap-highlight-color: transparent; transition: transform var(--transition); }
+.tiles a:active { transform: scale(.96); }
+.tiles img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; border-radius: var(--radius-lg); margin-bottom: var(--space-2); }
+.tiles strong, .tiles .meta { display: block; text-align: center; min-height: 1.4em; }
+
+/* a game has the whole screen: score, Pause, and the stage takes what is left; the page itself never scrolls */
+.playing hm-bar { display: none; }   /* it still renews the token */
+.playing.shelved:has(#stage:not([hidden])) .top, .playing.shelved:has(#stage[hidden]) .hud { display: none; }
+.playing { height: 100vh; height: 100dvh; margin: 0; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; }
+.playing main { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column;
+  padding-block: max(var(--space-2), var(--safe-t)) max(var(--space-3), var(--safe-b)); }
+.hud { display: flex; align-items: center; gap: var(--space-4); color: var(--text-muted); padding-bottom: var(--space-2); }
+.sp { flex: 1; }
+.pause { min-height: var(--control-h); padding: 0 var(--space-4); border-radius: 22px; font-weight: 600; visibility: hidden; }
+body:has([data-state="running"]) .pause { visibility: visible; }
+.hud output { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.stage { position: relative; flex: 1; min-height: 0; touch-action: none; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.stage canvas { position: absolute; inset: 0; margin: auto; outline: none; }
+.veil { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-2); padding: var(--space-4); border: 0; font: inherit; color: var(--text); cursor: pointer; text-align: center;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); }
+.veil[hidden] { display: none; }
+/* Over the veil, clear of its words: the veil itself is the first answer. */
+.choices { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(var(--space-4), 8%); display: flex; gap: var(--space-3); justify-content: center; }
+[data-state="running"] .choices, #stage:not([data-state="paused"]) #restart { display: none; }
+.veil strong { font-size: var(--text-lg); }
+.how { color: var(--text-muted); font-size: var(--text-sm); }
+.how-keys { display: none; }
+@media (hover: hover) and (pointer: fine) { .how-keys { display: inline; } .how-touch { display: none; } }
+
+:root { --on-piece: #ffffff; --yellow: #e5ac00; --piece-1: #0f86b8; --piece-2: #a87300; --piece-3: #8a4fc4; --piece-4: #3a8f45; --piece-5: #d6402b; --piece-6: #3557c9; --piece-7: #c25c10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --on-piece: #0b0b0b; --yellow: #f0c040; --piece-1: #45b9e6; --piece-2: #f0c040; --piece-3: #b98aec; --piece-4: #68c474; --piece-5: #ff6a55; --piece-6: #7d97f5; --piece-7: #f0954a; } }
+
+/* a Game Boy: the screen, and under it (beside it on a phone held sideways) the pad; no pad with a mouse */
+.sound { min-height: var(--control-h); padding: 0 var(--space-3); }
+.sound[aria-pressed="false"] { color: var(--text-muted); text-decoration: line-through; }
+.gb { flex: 1; min-height: 0; display: grid; gap: var(--space-3); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.gb[hidden], .shelf[hidden] { display: none; }
+.screen { position: relative; min-height: 0; }
+.screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; outline: none; }
+.pad { display: grid; grid-template: auto auto / 1fr 1fr; align-items: center; gap: var(--space-3);
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.pad button { font: inherit; font-weight: 600; color: var(--text); background: var(--bg-raised); border: 1px solid var(--border-strong);
+  padding: 0; touch-action: none; }
+.pad .down { background: var(--text); color: var(--bg); }
+.cross { display: grid; grid-template: repeat(3, 48px) / repeat(3, 48px); justify-self: start; }
+.cross button { border-radius: var(--radius-sm); pointer-events: none; }
+.cross [data-key="up"] { grid-area: 1 / 2; } .cross [data-key="left"] { grid-area: 2 / 1; }
+.cross [data-key="right"] { grid-area: 2 / 3; } .cross [data-key="down"] { grid-area: 3 / 2; }
+.ab { display: flex; gap: var(--space-3); justify-self: end; }
+.ab button { inline-size: 68px; block-size: 68px; border-radius: 50%; font-size: var(--text-lg); }
+.ab [data-key="A"] { margin-block-end: 40px; } .ab [data-key="B"] { margin-block-start: 40px; }
+.small { grid-column: 1 / -1; display: flex; gap: var(--space-4); justify-content: center; }
+.small button { min-height: var(--control-h); padding: 0 var(--space-4); border-radius: var(--radius-lg); font-size: var(--text-sm); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .playing:has(.gb) main { max-width: none; }
+  .gb { grid-template: minmax(0, 1fr) / 150px minmax(0, 1fr) 160px; }
+  .screen { grid-area: 1 / 2; }
+  .pad { display: contents; }
+  .cross { grid-area: 1 / 1; align-self: center; }
+  .ab { grid-area: 1 / 3; align-self: start; }
+  .small { grid-area: 1 / 3; align-self: end; justify-content: end; gap: var(--space-2); }
+  .small button { padding: 0 var(--space-3); }
+}
+@media (hover: hover) and (pointer: fine) { .pad { display: none; } }
+
+.shelf { overflow-y: auto; }
+.shelf ul { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-2); }
+.shelf li { display: flex; gap: var(--space-2); }
+.shelf .start { flex: 1; min-width: 0; justify-content: flex-start; overflow-wrap: anywhere; text-align: left; }
+.shelf input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.shelf input:focus-visible + label { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
