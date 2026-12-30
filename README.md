@@ -1,34 +1,24 @@
 # HMGames
 
-HMGames is a home screen of small games that run in the browser. A tile is a game: tap it and play.
+**Play browser games on phones, tablets and computers.**
 
-There are no adverts, no purchases and no account for the games. Everything runs on the family's own
-server under HMC and in the browser.
+Open a game from your home server and play with touch controls or a keyboard. There are no
+adverts, purchases or separate gaming accounts. Each browser stores its own best scores.
 
 ![HMGames home screen: a grid of game tiles, from Dino and Blocks to Four in a row and two Game Boy games](docs/images/main.png)
 
-## What you get
+## Choose a game
 
-- **Dino**: run, and jump over the cactuses.
-- **Blocks**: turn and stack the falling shapes; full rows vanish.
-- **Snake**: steer, eat and grow.
-- **2048**: slide the board; equal numbers join.
-- **Bricks**: keep the ball in play and clear the wall.
-- **Mines**: open the field without hitting a mine.
-- **Bird**: flap through the gaps.
-- **Pairs**: find the matching animals.
-- **Aliens**: hold off the rows coming down.
-- **Four in a row**: against the computer, or for two.
-- **Libbet** and **Tobu Tobu Girl**: two free games for the old Game Boy.
-- **My cartridges**: a copy of your own Game Boy cartridge, kept in your browser only.
-- Touch on a phone, keys on a computer, light and dark, English, German and Russian.
-- The best score on each tile. It stays in the browser.
+| Type | Games |
+|---|---|
+| Puzzles | 2048, Mines, Pairs, Blocks |
+| Arcade | Dino, Snake, Bricks, Bird, Aliens |
+| Two players or computer opponent | Four in a row |
+| Game Boy | Libbet, Tobu Tobu Girl, or your own files in **My cartridges** |
 
 ## Install
 
-HMGames needs [HMC](https://github.com/labmk/HMC), a control panel for a small home server that
-installs, updates and backs up apps like this one. In HMC open the **App Store**, choose
-**HMGames** and press **Install**.
+In the [HMC](https://github.com/labmk/HMC) **App Store**, select **HMGames** and press **Install**.
 
 ## Limits
 

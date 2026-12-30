@@ -2,6 +2,10 @@
 
 One section per release, newest first.
 
+## Documentation (0.03.9)
+
+- Browse games by type and check where scores and cartridges are stored.
+
 ## Licence notices (0.03.8)
 
 - The published copy names the authors of third-party parts in their licence notices again.
